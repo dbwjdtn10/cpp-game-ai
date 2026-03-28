@@ -1,0 +1,2 @@
+C:\msys64\ucrt64\bin\ar.exe qc libbehavior_tree.a CMakeFiles/behavior_tree.dir/src/behavior_tree/bt_node.cpp.obj CMakeFiles/behavior_tree.dir/src/behavior_tree/bt_composite.cpp.obj CMakeFiles/behavior_tree.dir/src/behavior_tree/behavior_tree.cpp.obj
+C:\msys64\ucrt64\bin\ranlib.exe libbehavior_tree.a

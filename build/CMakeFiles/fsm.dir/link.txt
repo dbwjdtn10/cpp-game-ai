@@ -1,0 +1,2 @@
+C:\msys64\ucrt64\bin\ar.exe qc libfsm.a CMakeFiles/fsm.dir/src/fsm/fsm.cpp.obj CMakeFiles/fsm.dir/src/fsm/enemy_states.cpp.obj
+C:\msys64\ucrt64\bin\ranlib.exe libfsm.a

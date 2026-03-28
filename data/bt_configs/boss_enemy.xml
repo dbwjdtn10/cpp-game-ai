@@ -1,0 +1,43 @@
+<selector name="BossEnemyAI">
+    <!-- Priority 1: Die -->
+    <sequence name="DeathCheck">
+        <condition name="IsDead" />
+        <log message="Boss defeated!" />
+    </sequence>
+
+    <!-- Priority 2: Enrage at low HP (attack faster, no flee) -->
+    <sequence name="EnrageSequence">
+        <condition name="IsLowHP" />
+        <condition name="PlayerDetected" />
+        <selector name="EnragedCombat">
+            <sequence name="EnragedMelee">
+                <condition name="InMeleeRange" />
+                <action name="MeleeAttack" />
+                <action name="MeleeAttack" />
+            </sequence>
+            <action name="Chase" />
+        </selector>
+    </sequence>
+
+    <!-- Priority 3: Normal combat -->
+    <sequence name="CombatSequence">
+        <condition name="PlayerDetected" />
+        <selector name="CombatChoice">
+            <!-- Melee if close -->
+            <sequence name="MeleeCombat">
+                <condition name="InMeleeRange" />
+                <action name="MeleeAttack" />
+            </sequence>
+            <!-- Ranged if medium distance -->
+            <sequence name="RangedCombat">
+                <condition name="InRangedRange" />
+                <action name="RangedAttack" />
+            </sequence>
+            <!-- Chase otherwise -->
+            <action name="Chase" />
+        </selector>
+    </sequence>
+
+    <!-- Priority 4: Patrol with awareness -->
+    <action name="Patrol" />
+</selector>

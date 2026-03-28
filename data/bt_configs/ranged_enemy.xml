@@ -1,0 +1,37 @@
+<selector name="RangedEnemyAI">
+    <!-- Priority 1: Die if HP <= 0 -->
+    <sequence name="DeathCheck">
+        <condition name="IsDead" />
+        <log message="Ranged enemy has died!" />
+    </sequence>
+
+    <!-- Priority 2: Flee when low HP -->
+    <sequence name="FleeSequence">
+        <condition name="IsLowHP" />
+        <action name="Flee" />
+        <action name="Heal" />
+    </sequence>
+
+    <!-- Priority 3: Keep distance and shoot -->
+    <sequence name="RangedCombat">
+        <condition name="PlayerDetected" />
+        <selector name="DistanceManagement">
+            <!-- Too close: back away and shoot -->
+            <sequence name="TooClose">
+                <condition name="InMeleeRange" />
+                <action name="Flee" />
+                <action name="RangedAttack" />
+            </sequence>
+            <!-- In ranged range: shoot -->
+            <sequence name="InRange">
+                <condition name="InRangedRange" />
+                <action name="RangedAttack" />
+            </sequence>
+            <!-- Out of range: chase -->
+            <action name="Chase" />
+        </selector>
+    </sequence>
+
+    <!-- Priority 4: Default patrol -->
+    <action name="Patrol" />
+</selector>

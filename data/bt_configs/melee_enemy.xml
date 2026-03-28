@@ -1,0 +1,30 @@
+<selector name="MeleeEnemyAI">
+    <!-- Priority 1: Die if HP <= 0 -->
+    <sequence name="DeathCheck">
+        <condition name="IsDead" />
+        <log message="Melee enemy has died!" />
+    </sequence>
+
+    <!-- Priority 2: Flee when low HP -->
+    <sequence name="FleeSequence">
+        <condition name="IsLowHP" />
+        <action name="Flee" />
+        <action name="Heal" />
+    </sequence>
+
+    <!-- Priority 3: Attack if in melee range -->
+    <sequence name="AttackSequence">
+        <condition name="PlayerDetected" />
+        <condition name="InMeleeRange" />
+        <action name="MeleeAttack" />
+    </sequence>
+
+    <!-- Priority 4: Chase detected player -->
+    <sequence name="ChaseSequence">
+        <condition name="PlayerDetected" />
+        <action name="Chase" />
+    </sequence>
+
+    <!-- Priority 5: Default patrol -->
+    <action name="Patrol" />
+</selector>

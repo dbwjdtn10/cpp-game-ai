@@ -1,0 +1,2 @@
+C:\msys64\ucrt64\bin\ar.exe qc libmcts.a CMakeFiles/mcts.dir/src/mcts/hex_game.cpp.obj CMakeFiles/mcts.dir/src/mcts/mcts_agent.cpp.obj
+C:\msys64\ucrt64\bin\ranlib.exe libmcts.a

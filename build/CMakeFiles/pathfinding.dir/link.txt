@@ -1,0 +1,2 @@
+C:\msys64\ucrt64\bin\ar.exe qc libpathfinding.a CMakeFiles/pathfinding.dir/src/pathfinding/grid.cpp.obj CMakeFiles/pathfinding.dir/src/pathfinding/astar.cpp.obj CMakeFiles/pathfinding.dir/src/pathfinding/jps.cpp.obj
+C:\msys64\ucrt64\bin\ranlib.exe libpathfinding.a
